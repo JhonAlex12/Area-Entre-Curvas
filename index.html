@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OVA – Área entre Curvas</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cursor glow follower -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Floating grid lines decoration -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAV
+  ════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">∫ OVA Cálculo</div>
+    <ul class="nav-links">
+      <li><a href="#portada">Inicio</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#marco">Teoría</a></li>
+      <li><a href="#grafica">Gráfica</a></li>
+      <li><a href="#ejemplo">Ejemplo</a></li>
+      <li><a href="#ejercicios">Práctica</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleNav()">&#9776;</button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       1. PORTADA
+  ════════════════════════════════════════ -->
+  <section id="portada">
+    <div class="portada-bg"></div>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="portada-content">
+      <div class="portada-tag reveal">Objeto Virtual de Aprendizaje</div>
+      <h1 class="portada-title reveal">
+        Área<br><span class="accent">entre</span><br>Curvas
+      </h1>
+      <p class="portada-sub reveal">Cálculo Integral · Ingeniería de Sistemas</p>
+
+      <div class="portada-authors reveal">
+        <div class="author-card">
+          <div class="author-icon">A</div>
+          <span>Andrés Leonardo Acevedo Torres</span>
+        </div>
+        <div class="author-card">
+          <div class="author-icon">J</div>
+          <span>Jhon Alexander Sanabria Lizarazo</span>
+        </div>
+      </div>
+
+      <div class="portada-meta reveal">
+        <span>Cálculo Integral</span>
+        <span>Ingeniería de Sistemas</span>
+        <span>2026</span>
+      </div>
+
+      <a href="#objetivos" class="btn-primary reveal">Comenzar</a>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       2. OBJETIVOS
+  ════════════════════════════════════════ -->
+  <section id="objetivos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Objetivos de <span class="accent">Aprendizaje</span></h2>
+        <p>Al finalizar este OVA, el estudiante será capaz de:</p>
+      </div>
+
+      <div class="objetivos-grid">
+        <div class="objetivo-card" data-num="01">
+          <div class="obj-icon-wrap">
+            <svg class="obj-svg" viewBox="0 0 32 32" fill="none"><path d="M4 28 L16 4 L28 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="20" x2="24" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Calcular</h3>
+          <p>Calcular el área de la región delimitada entre dos o más curvas, planteando correctamente la integral definida e identificando la función superior e inferior en cada subintervalo.</p>
+        </div>
+        <div class="objetivo-card" data-num="02">
+          <div class="obj-icon-wrap">
+            <svg class="obj-svg" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="26" x2="16" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="6" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Identificar</h3>
+          <p>Identificar los puntos de intersección de dos funciones y determinar los límites de integración adecuados para resolver problemas de área entre curvas.</p>
+        </div>
+        <div class="objetivo-card" data-num="03">
+          <div class="obj-icon-wrap">
+            <svg class="obj-svg" viewBox="0 0 32 32" fill="none"><path d="M4 24 Q8 8 16 16 Q24 24 28 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4 24 Q8 8 16 16 Q24 24 28 8 L28 28 L4 28 Z" stroke="none" fill="currentColor" fill-opacity="0.2"/></svg>
+          </div>
+          <h3>Interpretar</h3>
+          <p>Interpretar geométricamente el concepto de área entre curvas, relacionando la integral definida con la región delimitada en el plano cartesiano.</p>
+        </div>
+        <div class="objetivo-card" data-num="04">
+          <div class="obj-icon-wrap">
+            <svg class="obj-svg" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="18" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="4" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="18" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>Aplicar</h3>
+          <p>Aplicar el método de integración respecto al eje y cuando resulte más conveniente, transformando la integral para funciones expresadas como x = g(y).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       3. MARCO CONCEPTUAL
+  ════════════════════════════════════════ -->
+  <section id="marco" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Marco <span class="accent">Conceptual</span></h2>
+        <p>Fundamentos teóricos del área entre curvas</p>
+      </div>
+
+      <div class="marco-grid">
+
+        <!-- Definición -->
+        <div class="marco-card full">
+          <h3>Definición Formal</h3>
+          <p>
+            Sean $f$ y $g$ funciones continuas en el intervalo $[a, b]$ tal que $f(x) \geq g(x)$ para todo $x \in [a, b]$.
+            El <strong>área de la región delimitada</strong> entre las dos curvas se define como:
+          </p>
+          <div class="formula-box">
+            $$A = \int_{a}^{b} \left[ f(x) - g(x) \right] dx$$
+          </div>
+          <p>
+            donde $f(x)$ es la <em>función superior</em> y $g(x)$ es la <em>función inferior</em> en el intervalo $[a, b]$.
+          </p>
+        </div>
+
+        <!-- Cuándo se aplica -->
+        <div class="marco-card">
+          <h3>¿Cuándo se aplica?</h3>
+          <ul class="marco-list">
+            <li>Cuando se conocen o se pueden encontrar las dos funciones que delimitan una región.</li>
+            <li>Cuando es posible determinar los puntos de intersección (límites de integración).</li>
+            <li>Cuando la región está claramente acotada en el eje $x$ o en el eje $y$.</li>
+            <li>Si las curvas se cruzan en el intervalo, se divide en subintervalos donde una siempre está por encima.</li>
+          </ul>
+        </div>
+
+        <!-- Puntos de intersección -->
+        <div class="marco-card">
+          <h3>Puntos de Intersección</h3>
+          <p>Los límites de integración $a$ y $b$ se obtienen resolviendo la ecuación:</p>
+          <div class="formula-box small">
+            $$f(x) = g(x)$$
+          </div>
+          <p>Las soluciones de esta ecuación son los puntos donde las curvas se cruzan y definen los extremos de la región.</p>
+        </div>
+
+        <!-- Caso cruce -->
+        <div class="marco-card">
+          <h3>Si las curvas se cruzan</h3>
+          <p>Si $f$ y $g$ se intercambian en el intervalo, se usa valor absoluto:</p>
+          <div class="formula-box small">
+            $$A = \int_{a}^{b} |f(x) - g(x)|\, dx$$
+          </div>
+          <p>O equivalentemente, se divide el intervalo en subregiones donde una función siempre domina a la otra.</p>
+        </div>
+
+        <!-- Respecto a y -->
+        <div class="marco-card">
+          <h3>Integración respecto a y</h3>
+          <p>Si las funciones se expresan como $x = f(y)$ y $x = g(y)$, el área es:</p>
+          <div class="formula-box small">
+            $$A = \int_{c}^{d} \left[ f(y) - g(y) \right] dy$$
+          </div>
+          <p>donde $f(y)$ es la curva de la <em>derecha</em> y $g(y)$ la de la <em>izquierda</em>.</p>
+        </div>
+
+        <!-- Interpretación geométrica -->
+        <div class="marco-card">
+          <h3>Interpretación Geométrica</h3>
+          <p>
+            El área entre curvas representa la <strong>acumulación de rectángulos infinitesimales</strong> de altura
+            $[f(x) - g(x)]$ y ancho $dx$, apilados a lo largo del intervalo $[a, b]$.
+            Es la generalización del área bajo una curva, donde en lugar del eje $x$, la cota inferior es otra función.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       4. GRÁFICA INTERACTIVA
+  ════════════════════════════════════════ -->
+  <section id="grafica" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Gráfica <span class="accent">Interactiva</span></h2>
+        <p>Visualiza interactivamente la región entre las curvas. Puedes modificar los parámetros y animar las curvas.</p>
+      </div>
+
+      <div class="grafica-layout">
+        <div class="grafica-controls">
+          <div class="control-group">
+            <label>Función superior <span class="func-label f1">f(x)</span></label>
+            <input type="text" id="fExpr" value="x + 2" class="func-input" placeholder="ej: x^2, sin(x), sqrt(x)" />
+            <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:4px;">Operadores: + - * / ^ | sin cos tan sqrt abs exp log</div>
+          </div>
+          <div class="control-group">
+            <label>Función inferior <span class="func-label f2">g(x)</span></label>
+            <input type="text" id="gExpr" value="x^2" class="func-input" placeholder="ej: x^2, cos(x), 0" />
+          </div>
+          <div class="control-group">
+            <label>Opacidad región: <span id="alphaVal">40</span>%</label>
+            <input type="range" id="alphaSlider" min="10" max="80" value="40" style="width:100%;accent-color:#38bdf8;" />
+          </div>
+          <button class="btn-primary full-width" id="btnAnimate" onclick="animateCurves()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Animar curvas
+          </button>
+          <button class="btn-secondary full-width" style="margin-top:.5rem;" onclick="resetGrafica()">Restaurar ejemplo</button>
+          <div id="funcError" style="display:none;margin-top:.5rem;padding:.5rem .75rem;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;font-size:.8rem;color:#f87171;"></div>
+          <div class="area-result" id="areaResult" style="margin-top:1rem;padding:0.75rem 1rem;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:10px;">
+            <span style="font-size:.8rem;color:rgba(255,255,255,.6);display:block;margin-bottom:4px;">Área calculada:</span>
+            <span style="font-size:1.3rem;font-weight:700;color:#38bdf8;" id="areaValue">—</span>
+          </div>
+
+          <div class="grafica-legend" style="margin-top:1rem;">
+            <div class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#38bdf8;margin-right:8px;"></span> f(x) — función superior</div>
+            <div class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#a78bfa;margin-right:8px;"></span> g(x) — función inferior</div>
+            <div class="legend-item"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#fbbf24;margin-right:8px;"></span> Puntos de intersección</div>
+          </div>
+        </div>
+
+        <div style="position:relative;flex:1;min-width:0;">
+          <canvas id="graficaCanvas" style="width:100%;border-radius:16px;background:#0d1117;display:block;"></canvas>
+          <div id="canvasTooltip" style="position:absolute;background:rgba(13,17,23,.9);border:1px solid rgba(56,189,248,.3);color:#e2e8f0;font-size:.75rem;padding:4px 10px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .15s;font-family:'Space Mono',monospace;white-space:nowrap;"></div>
+        </div>
+      </div>
+
+      <div class="grafica-note" style="margin-top:1.5rem;padding:1rem 1.25rem;background:rgba(56,189,248,.06);border-left:3px solid #38bdf8;border-radius:0 10px 10px 0;">
+        <p id="formulaDisplay" style="margin:0;font-size:.9rem;color:rgba(255,255,255,.75);font-family:'Space Mono',monospace;">Selecciona funciones y presiona <strong>Animar curvas</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       5. EJEMPLO RESUELTO
+  ════════════════════════════════════════ -->
+  <section id="ejemplo" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Ejemplo <span class="accent">Resuelto</span></h2>
+        <p>Paso a paso completo — sigue cada etapa del proceso</p>
+      </div>
+
+      <div class="ejemplo-problema">
+        <h3>Problema</h3>
+        <p>Calcule el área de la región delimitada por las curvas $f(x) = x^2$ y $g(x) = x + 2$.</p>
+      </div>
+
+      <div class="pasos-container">
+
+        <div class="paso" id="paso1">
+          <div class="paso-header" onclick="togglePaso(1)">
+            <div class="paso-num">Paso 1</div>
+            <div class="paso-title">Encontrar los puntos de intersección</div>
+            <div class="paso-toggle">▼</div>
+          </div>
+          <div class="paso-body">
+            <p>Igualamos las dos funciones y resolvemos para $x$:</p>
+            <div class="formula-box">
+              $$f(x) = g(x) \implies x^2 = x + 2$$
+              $$x^2 - x - 2 = 0$$
+              $$(x-2)(x+1) = 0$$
+              $$x = -1 \quad \text{y} \quad x = 2$$
+            </div>
+            <p>Los límites de integración son $a = -1$ y $b = 2$.</p>
+          </div>
+        </div>
+
+        <div class="paso" id="paso2">
+          <div class="paso-header" onclick="togglePaso(2)">
+            <div class="paso-num">Paso 2</div>
+            <div class="paso-title">Identificar la función superior e inferior</div>
+            <div class="paso-toggle">▼</div>
+          </div>
+          <div class="paso-body">
+            <p>Evaluamos un punto interior, por ejemplo $x = 0$:</p>
+            <div class="formula-box">
+              $$f(0) = 0^2 = 0$$
+              $$g(0) = 0 + 2 = 2$$
+            </div>
+            <p>Como $g(0) = 2 > f(0) = 0$, entonces $g(x) = x + 2$ está <strong>por encima</strong> de $f(x) = x^2$ en $[-1, 2]$.</p>
+            <p>Función superior: $g(x) = x + 2$ &nbsp;|&nbsp; Función inferior: $f(x) = x^2$</p>
+          </div>
+        </div>
+
+        <div class="paso" id="paso3">
+          <div class="paso-header" onclick="togglePaso(3)">
+            <div class="paso-num">Paso 3</div>
+            <div class="paso-title">Plantear la integral</div>
+            <div class="paso-toggle">▼</div>
+          </div>
+          <div class="paso-body">
+            <p>Aplicamos la fórmula general de área entre curvas:</p>
+            <div class="formula-box">
+              $$A = \int_{a}^{b} [g(x) - f(x)]\, dx = \int_{-1}^{2} [(x+2) - x^2]\, dx$$
+            </div>
+            <p>Simplificamos el integrando:</p>
+            <div class="formula-box">
+              $$A = \int_{-1}^{2} (-x^2 + x + 2)\, dx$$
+            </div>
+          </div>
+        </div>
+
+        <div class="paso" id="paso4">
+          <div class="paso-header" onclick="togglePaso(4)">
+            <div class="paso-num">Paso 4</div>
+            <div class="paso-title">Calcular la integral</div>
+            <div class="paso-toggle">▼</div>
+          </div>
+          <div class="paso-body">
+            <p>Integramos término a término:</p>
+            <div class="formula-box">
+              $$A = \left[ -\frac{x^3}{3} + \frac{x^2}{2} + 2x \right]_{-1}^{2}$$
+            </div>
+            <p>Evaluamos en los límites:</p>
+            <div class="formula-box">
+              $$\text{En } x=2: \quad -\frac{8}{3} + \frac{4}{2} + 4 = -\frac{8}{3} + 2 + 4 = -\frac{8}{3} + 6 = \frac{10}{3}$$
+              $$\text{En } x=-1: \quad -\frac{(-1)^3}{3} + \frac{(-1)^2}{2} + 2(-1) = \frac{1}{3} + \frac{1}{2} - 2 = -\frac{7}{6}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="paso" id="paso5">
+          <div class="paso-header" onclick="togglePaso(5)">
+            <div class="paso-num">Paso 5</div>
+            <div class="paso-title">Resultado final</div>
+            <div class="paso-toggle">▼</div>
+          </div>
+          <div class="paso-body">
+            <p>Restamos los valores evaluados:</p>
+            <div class="formula-box">
+              $$A = \frac{10}{3} - \left(-\frac{7}{6}\right) = \frac{10}{3} + \frac{7}{6} = \frac{20}{6} + \frac{7}{6} = \frac{27}{6}$$
+            </div>
+            <div class="resultado-final">
+              $$A = \dfrac{9}{2} = 4.5 \text{ unidades}^2$$
+            </div>
+            <p>El área de la región delimitada entre $f(x) = x^2$ y $g(x) = x + 2$ es $\dfrac{9}{2}$ unidades cuadradas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       6. EJERCICIOS
+  ════════════════════════════════════════ -->
+  <section id="ejercicios" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Ejercicios de <span class="accent">Práctica</span></h2>
+        <p>Pon a prueba lo aprendido. Resuelve cada ejercicio antes de revelar la solución.</p>
+      </div>
+
+      <div class="ejercicios-grid">
+
+        <!-- Ejercicio 1 -->
+        <div class="ejercicio-card">
+          <div class="ej-difficulty easy">Básico</div>
+          <h3>Ejercicio 1</h3>
+          <p>Calcule el área entre las curvas $f(x) = 4 - x^2$ y $g(x) = x^2 - 4$.</p>
+          <div class="ej-hint">
+            <em>Pista:</em> Empieza encontrando los puntos donde $f(x) = g(x)$.
+          </div>
+          <div class="ej-solution" id="sol1" style="display:none">
+            <h4>Solución</h4>
+            <p><strong>Paso 1 – Intersecciones:</strong></p>
+            <div class="formula-box small">$$4 - x^2 = x^2 - 4 \implies 2x^2 = 8 \implies x = \pm 2$$</div>
+            <p><strong>Paso 2 – Función superior:</strong> En $x=0$: $f(0)=4$ y $g(0)=-4$, por tanto $f(x)$ es la superior.</p>
+            <p><strong>Paso 3 – Integral:</strong></p>
+            <div class="formula-box small">
+              $$A = \int_{-2}^{2}[(4-x^2)-(x^2-4)]\,dx = \int_{-2}^{2}(8-2x^2)\,dx$$
+              $$= \left[8x - \frac{2x^3}{3}\right]_{-2}^{2} = \left(16 - \frac{16}{3}\right) - \left(-16 + \frac{16}{3}\right)$$
+            </div>
+            <div class="resultado-final small">$$A = \dfrac{64}{3} \approx 21.33 \text{ u}^2$$</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleSol('sol1', this)">Revelar solución</button>
+        </div>
+
+        <!-- Ejercicio 2 -->
+        <div class="ejercicio-card">
+          <div class="ej-difficulty medium">Intermedio</div>
+          <h3>Ejercicio 2</h3>
+          <p>Encuentre el área de la región encerrada entre $f(x) = \sin(x)$ y $g(x) = \cos(x)$ en el intervalo $\left[\frac{\pi}{4},\, \frac{5\pi}{4}\right]$.</p>
+          <div class="ej-hint">
+            <em>Pista:</em> Verifica cuál función está encima evaluando un punto dentro del intervalo, por ejemplo $x = \pi/2$.
+          </div>
+          <div class="ej-solution" id="sol2" style="display:none">
+            <h4>Solución</h4>
+            <p><strong>Paso 1 – Intersecciones:</strong> En los extremos del intervalo $\sin(x)=\cos(x)$, lo cual es válido.</p>
+            <p><strong>Paso 2 – Función superior:</strong> En $x=\pi/2$: $\sin(\pi/2)=1$ y $\cos(\pi/2)=0$, entonces $\sin(x)$ es la superior.</p>
+            <p><strong>Paso 3 – Integral:</strong></p>
+            <div class="formula-box small">
+              $$A = \int_{\pi/4}^{5\pi/4}[\sin(x)-\cos(x)]\,dx$$
+              $$= \left[-\cos(x) - \sin(x)\right]_{\pi/4}^{5\pi/4}$$
+              $$= \left(\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}\right)-\left(-\frac{\sqrt{2}}{2}-\frac{\sqrt{2}}{2}\right)$$
+            </div>
+            <div class="resultado-final small">$$A = 2\sqrt{2} \approx 2.83 \text{ u}^2$$</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleSol('sol2', this)">Revelar solución</button>
+        </div>
+
+        <!-- Ejercicio 3 -->
+        <div class="ejercicio-card">
+          <div class="ej-difficulty hard">Avanzado</div>
+          <h3>Ejercicio 3</h3>
+          <p>Calcule el área total encerrada entre las curvas $f(x) = x^3 - x$ y $g(x) = 0$ (el eje $x$).</p>
+          <div class="ej-hint">
+            <em>Pista:</em> La función cambia de signo. Tendrás que dividir en subintervalos y sumar los valores absolutos.
+          </div>
+          <div class="ej-solution" id="sol3" style="display:none">
+            <h4>Solución</h4>
+            <p><strong>Paso 1 – Raíces de f(x):</strong></p>
+            <div class="formula-box small">$$x^3-x=0 \implies x(x^2-1)=0 \implies x=0,\, x=\pm 1$$</div>
+            <p><strong>Paso 2 – Signo:</strong> En $[-1,0]$: $f(x)\leq 0$; en $[0,1]$: $f(x)\geq 0$.</p>
+            <p><strong>Paso 3 – Suma de áreas:</strong></p>
+            <div class="formula-box small">
+              $$A = \int_{-1}^{0}|x^3-x|\,dx + \int_{0}^{1}|x^3-x|\,dx$$
+              $$= \int_{-1}^{0}(x-x^3)\,dx + \int_{0}^{1}(x^3-x)\,dx \cdot (-1)$$
+              $$= \frac{1}{4} + \frac{1}{4}$$
+            </div>
+            <div class="resultado-final small">$$A = \dfrac{1}{2} \text{ u}^2$$</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleSol('sol3', this)">Revelar solución</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       7. QUIZ INTERACTIVO
+  ════════════════════════════════════════ -->
+  <section id="quiz" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Auto<span class="accent">evaluación</span></h2>
+        <p>Responde las siguientes preguntas y recibe retroalimentación inmediata</p>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="quiz-score-display" id="quizScore" style="display:none"></div>
+
+        <!-- Pregunta 1 -->
+        <div class="quiz-question active" id="q1">
+          <div class="q-num">Pregunta 1 de 5</div>
+          <h3>¿Cuál es la fórmula correcta para el área entre dos curvas $f(x)$ y $g(x)$ donde $f(x) \geq g(x)$ en $[a,b]$?</h3>
+          <div class="options">
+            <button class="option" onclick="responder(1, 'A', false)">
+              A) $\displaystyle\int_{a}^{b} f(x)\, dx$
+            </button>
+            <button class="option" onclick="responder(1, 'B', true)">
+              B) $\displaystyle\int_{a}^{b} [f(x) - g(x)]\, dx$
+            </button>
+            <button class="option" onclick="responder(1, 'C', false)">
+              C) $\displaystyle\int_{a}^{b} [f(x) + g(x)]\, dx$
+            </button>
+            <button class="option" onclick="responder(1, 'D', false)">
+              D) $\displaystyle\int_{a}^{b} f(x)\, dx - \int_{a}^{b} g(x)\, dx \cdot 2$
+            </button>
+          </div>
+          <div class="q-feedback" id="fb1"></div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="quiz-question" id="q2">
+          <div class="q-num">Pregunta 2 de 5</div>
+          <h3>Para las curvas $f(x) = x^2$ y $g(x) = x$, ¿cuáles son los límites de integración al calcular el área entre ellas?</h3>
+          <div class="options">
+            <button class="option" onclick="responder(2, 'A', false)">A) $a = -1,\; b = 1$</button>
+            <button class="option" onclick="responder(2, 'B', false)">B) $a = 0,\; b = 2$</button>
+            <button class="option" onclick="responder(2, 'C', true)">C) $a = 0,\; b = 1$</button>
+            <button class="option" onclick="responder(2, 'D', false)">D) $a = -2,\; b = 2$</button>
+          </div>
+          <div class="q-feedback" id="fb2"></div>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="quiz-question" id="q3">
+          <div class="q-num">Pregunta 3 de 5</div>
+          <h3>¿Verdadero o Falso? Si dos curvas se cruzan en el intervalo $[a,b]$, basta con calcular $\int_{a}^{b}[f(x)-g(x)]\,dx$ sin ninguna consideración adicional.</h3>
+          <div class="options">
+            <button class="option" onclick="responder(3, 'A', false)">A) Verdadero</button>
+            <button class="option" onclick="responder(3, 'B', true)">B) Falso</button>
+          </div>
+          <div class="q-feedback" id="fb3"></div>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="quiz-question" id="q4">
+          <div class="q-num">Pregunta 4 de 5</div>
+          <h3>El área entre las curvas $y = x^2$ y $y = 4$ es:</h3>
+          <div class="options">
+            <button class="option" onclick="responder(4, 'A', false)">A) $\dfrac{8}{3}$ u²</button>
+            <button class="option" onclick="responder(4, 'B', true)">B) $\dfrac{32}{3}$ u²</button>
+            <button class="option" onclick="responder(4, 'C', false)">C) $16$ u²</button>
+            <button class="option" onclick="responder(4, 'D', false)">D) $\dfrac{16}{3}$ u²</button>
+          </div>
+          <div class="q-feedback" id="fb4"></div>
+        </div>
+
+        <!-- Pregunta 5 -->
+        <div class="quiz-question" id="q5">
+          <div class="q-num">Pregunta 5 de 5</div>
+          <h3>¿Cuándo es conveniente integrar respecto al eje $y$ en lugar del eje $x$?</h3>
+          <div class="options">
+            <button class="option" onclick="responder(5, 'A', false)">A) Siempre que sea posible</button>
+            <button class="option" onclick="responder(5, 'B', false)">B) Cuando las funciones son polinomios</button>
+            <button class="option" onclick="responder(5, 'C', true)">C) Cuando las curvas se expresan más naturalmente como $x = f(y)$ o la región es más simple horizontalmente</button>
+            <button class="option" onclick="responder(5, 'D', false)">D) Solo cuando las curvas no se intersecan</button>
+          </div>
+          <div class="q-feedback" id="fb5"></div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-secondary" id="btnPrev" onclick="prevQ()" style="display:none">← Anterior</button>
+          <button class="btn-primary" id="btnNext" onclick="nextQ()">Siguiente →</button>
+          <button class="btn-primary" id="btnResult" onclick="showResult()" style="display:none">Ver resultado</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       8. REFERENCIAS
+  ════════════════════════════════════════ -->
+  <section id="referencias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Referencias <span class="accent">Bibliográficas</span></h2>
+        <p>Fuentes consultadas — Formato APA 7.ª edición</p>
+      </div>
+
+      <div class="refs-container">
+        <div class="ref-category">
+          <h3>Libros de Cálculo</h3>
+          <div class="ref-item">
+            <p>Stewart, J. (2016). <em>Cálculo de una variable: trascendentes tempranas</em> (8.ª ed.). Cengage Learning. <a href="https://www.cengage.com" target="_blank">https://www.cengage.com</a></p>
+          </div>
+          <div class="ref-item">
+            <p>Larson, R., &amp; Edwards, B. H. (2015). <em>Cálculo</em> (10.ª ed.). McGraw-Hill Education.</p>
+          </div>
+          <div class="ref-item">
+            <p>Thomas, G. B., Weir, M. D., &amp; Hass, J. (2014). <em>Cálculo: una variable</em> (13.ª ed.). Pearson Educación.</p>
+          </div>
+        </div>
+
+        <div class="ref-category">
+          <h3>Recursos Digitales</h3>
+          <div class="ref-item">
+            <p>Khan Academy. (2024). <em>Área entre dos curvas</em>. Khan Academy. <a href="https://es.khanacademy.org/math/ap-calculus-ab/ab-applications-of-integration-new/ab-8-4/a/area-between-curves-review" target="_blank">https://es.khanacademy.org</a></p>
+          </div>
+          <div class="ref-item">
+            <p>MIT OpenCourseWare. (2023). <em>18.01 Single Variable Calculus: Areas between curves</em>. Massachusetts Institute of Technology. <a href="https://ocw.mit.edu/courses/mathematics/18-01sc-single-variable-calculus-fall-2010/" target="_blank">https://ocw.mit.edu</a></p>
+          </div>
+          <div class="ref-item">
+            <p>Desmos Inc. (2024). <em>Desmos Graphing Calculator</em> [Software]. <a href="https://www.desmos.com" target="_blank">https://www.desmos.com</a></p>
+          </div>
+          <div class="ref-item">
+            <p>Paul's Online Math Notes. (2023). <em>Area between curves</em>. Lamar University. <a href="https://tutorial.math.lamar.edu/Classes/CalcI/AreaBetweenCurves.aspx" target="_blank">https://tutorial.math.lamar.edu</a></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>OVA · Área entre Curvas · Cálculo Integral · Ingeniería de Sistemas · 2026</p>
+    <p>Andrés Leonardo Acevedo Torres &nbsp;·&nbsp; Jhon Alexander Sanabria Lizarazo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
